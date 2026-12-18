@@ -14,7 +14,21 @@
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/game.css">
+  <link rel="preload" href="js/game.js?v=2" as="script">
+  <link rel="stylesheet" href="css/game.css?v=2">
+  <!-- 首屏可能比脚本先到：先进入“正在开台”态，并记下这期间的点击。 -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("booting");
+      window.__guanhunBootTimer = setTimeout(function () { root.classList.add("boot-slow"); }, 6000);
+      window.__guanhunBootFail = function () {
+        clearTimeout(window.__guanhunBootTimer);
+        root.classList.remove("boot-slow");
+        root.classList.add("boot-error");
+      };
+    })();
+  </script>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
@@ -277,6 +291,15 @@
   </main>
 
   <noscript><p style="position:fixed;inset:0;z-index:999;background:#0c0507;color:#ffe3a4;display:grid;place-items:center;padding:24px;text-align:center">请启用 JavaScript 后重新打开本页，好戏才能开锣。</p></noscript>
-  <script src="js/game.js" defer></script>
+  <script>
+    // 该监听先于游戏脚本注册：加载期间点“开台”，脚本就绪后自动入戏，不会白点。
+    document.getElementById("btnStart").addEventListener("click", function () {
+      if (document.documentElement.classList.contains("booting")) {
+        window.__guanhunPendingStart = true;
+        this.classList.add("is-waiting");
+      }
+    });
+  </script>
+  <script src="js/game.js?v=2" defer onerror="window.__guanhunBootFail()"></script>
 </body>
 </html>
