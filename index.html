@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c0507">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="《冠魂 · 三色归冠》官方互动小游戏。墨潮吞冠之夜，号令花旦、小生、刀马旦，三色归冠，唤醒金凤。">
+  <meta property="og:title" content="冠魂 · 三色归冠｜三分钟国风互动小游戏">
+  <meta property="og:description" content="三色同心，灯火不灭。点亮三色灯，唤醒金凤。">
+  <meta property="og:image" content="assets/poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>冠魂 · 三色归冠｜互动小游戏</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="rotate-hint" aria-hidden="true">
+    <strong>请把手机竖起来</strong>
+    <span>好戏马上开锣</span>
+  </div>
+
+  <main class="app" id="app">
+    <!-- ============ 开场 ============ -->
+    <section class="screen title-screen" id="screenTitle" aria-labelledby="titleH1">
+      <div class="title-bg" aria-hidden="true"></div>
+      <header class="title-top">
+        <span>粤韵新声</span><i class="title-top-rule"></i><span>互动小戏台</span>
+      </header>
+
+      <div class="title-main">
+        <div class="title-copy">
+          <p class="title-kicker">墨潮吞冠之夜 · 三伶守灯</p>
+          <h1 id="titleH1">冠魂</h1>
+          <div class="title-sub"><i></i><b>三色归冠</b><i></i></div>
+          <p class="title-tagline">三色同心，灯火不灭。</p>
+        </div>
+
+        <div class="title-art" aria-hidden="true">
+          <figure class="portrait p-left">
+            <img src="assets/card_hua.webp" alt="">
+            <figcaption>花旦</figcaption>
+          </figure>
+          <figure class="portrait p-center">
+            <img src="assets/card_sheng.webp" alt="">
+            <figcaption>小生</figcaption>
+          </figure>
+          <figure class="portrait p-right">
+            <img src="assets/card_dao.webp" alt="">
+            <figcaption>刀马旦</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="title-actions">
+        <button class="btn btn-primary btn-start" id="btnStart" type="button">
+          <span>开台 · 入戏</span>
+          <small>约三分钟 · 一局归冠</small>
+        </button>
+        <nav class="title-links" aria-label="开场辅助">
+          <button class="text-link" id="btnTitleRules" type="button">戏折 · 怎么玩</button>
+          <i></i>
+          <a class="text-link" href="qr.html" target="_blank" rel="noopener">扫码分享</a>
+        </nav>
+      </div>
+
+      <footer class="title-foot">原创国风互动小游戏 · 不设登录，打开即玩<span></span>AIGC 素材：可灵AI</footer>
+    </section>
+
+    <!-- ============ 戏台 ============ -->
+    <section class="screen game-screen" id="screenGame" hidden aria-label="三色归冠 · 戏台">
+      <header class="hud">
+        <span class="hud-brand">冠魂</span>
+        <span class="hud-rule" aria-hidden="true"></span>
+        <span class="hud-chapter">第一折 · 墨潮压船</span>
+        <button class="icon-btn" id="btnSound" type="button" aria-label="关闭声音" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.2h3.6L12.4 5v14l-4.8-4.2H4z"></path>
+            <path class="wave" d="M15.4 9.1a4 4 0 0 1 0 5.8"></path>
+            <path class="wave" d="M18 6.4a7.7 7.7 0 0 1 0 11.2"></path>
+            <path class="slash" d="M4.5 4.5l15 15"></path>
+          </svg>
+        </button>
+        <button class="icon-btn icon-help" id="btnHelp" type="button" aria-label="打开戏折规则">?</button>
+      </header>
+
+      <section class="arena" id="arena" aria-label="墨潮与凤冠">
+        <div class="arena-bg" aria-hidden="true"></div>
+        <div class="arena-shade" aria-hidden="true"></div>
+        <canvas id="fxCanvas" aria-hidden="true"></canvas>
+        <div class="danger-flash" aria-hidden="true"></div>
+
+        <div class="arena-top">
+          <div class="boss-block">
+            <div class="boss-line">
+              <strong class="boss-name">墨潮</strong>
+              <span class="boss-epithet">吞冠之潮</span>
+              <span class="phase-tag" id="phaseTag">初澜</span>
+            </div>
+            <div class="boss-bar" id="bossBar" role="progressbar" aria-label="墨潮墨势" aria-valuemin="0" aria-valuemax="200" aria-valuenow="200">
+              <i class="boss-fill" id="bossFill"></i>
+              <span class="boss-hp" id="bossHpText">200 / 200</span>
+            </div>
+          </div>
+
+          <div class="intent-chip attack" id="intentChip" aria-live="polite">
+            <span class="intent-kicker">下一手 · 墨潮</span>
+            <strong class="intent-name" id="intentName">墨浪拍岸</strong>
+            <span class="intent-val" id="intentVal">灯火 −16</span>
+          </div>
+        </div>
+
+        <div class="crown-zone">
+          <div class="crown-wrap" id="crownWrap">
+            <svg class="pips" id="pipsSvg" viewBox="0 0 150 150" aria-hidden="true"></svg>
+            <img src="assets/crown.webp" alt="金凤冠" draggable="false">
+          </div>
+          <div class="crown-label" id="crownLabel">三色灯 · 0 / 9</div>
+        </div>
+
+        <div class="status-chips">
+          <span class="chip shield dim" id="chipShield">护盾 0</span>
+          <span class="chip zhu" id="chipZhu" hidden>珠光待发</span>
+        </div>
+
+        <div class="arena-bottom">
+          <svg class="lamp-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.8c2.4 3 4.9 4.8 4.9 9.1A4.9 4.9 0 0 1 12 16.8a4.9 4.9 0 0 1-4.9-4.9c0-1.5.5-2.6 1.3-3.8.3 1.7 1.1 2.4 1.8 2.7C10.6 8 11.2 5.4 12 2.8Z"></path>
+            <path d="M8.2 19.7h7.6M9.5 21.9h5"></path>
+          </svg>
+          <span class="lamp-label">红船灯火</span>
+          <div class="lamp-bar" id="lampBar" role="progressbar" aria-label="红船灯火" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <i class="lamp-fill" id="lampFill"></i>
+          </div>
+          <strong class="lamp-num" id="lampText">100</strong>
+        </div>
+
+        <div class="arena-toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="battle" aria-label="三伶出手">
+        <div class="turnbar">
+          <span class="round-label">第 <b id="roundNum">1</b> 回合</span>
+          <div class="tempo" aria-label="每回合两点韵，三伶选二">
+            <span class="tempo-label">余韵</span>
+            <i class="tempo-pip on" id="tempoA"></i>
+            <i class="tempo-pip on" id="tempoB"></i>
+            <span class="tempo-tip">三伶选二</span>
+          </div>
+        </div>
+
+        <div class="hand" id="hand">
+          <button class="card hua" id="cardHua" type="button" aria-label="花旦，袖卷星河">
+            <span class="card-art"><img src="assets/card_hua.webp" alt="" draggable="false"></span>
+            <span class="card-used" aria-hidden="true">已出</span>
+            <span class="card-info">
+              <span class="card-head"><b class="card-role">花旦</b><em class="card-tag">回灯</em></span>
+              <span class="card-skill">袖卷星河</span>
+              <span class="card-desc">伤 4 · 回灯火 10<br>留珠光给下一刀</span>
+            </span>
+          </button>
+
+          <button class="card sheng" id="cardSheng" type="button" aria-label="小生，扇开山河">
+            <span class="card-art"><img src="assets/card_sheng.webp" alt="" draggable="false"></span>
+            <span class="card-used" aria-hidden="true">已出</span>
+            <span class="card-info">
+              <span class="card-head"><b class="card-role">小生</b><em class="card-tag">护盾</em></span>
+              <span class="card-skill">扇开山河</span>
+              <span class="card-desc">伤 5 · 护盾 12<br>定住『噬冠重击』</span>
+            </span>
+          </button>
+
+          <button class="card dao" id="cardDao" type="button" aria-label="刀马旦，一刀开天">
+            <span class="card-art"><img src="assets/card_dao.webp" alt="" draggable="false"></span>
+            <span class="card-used" aria-hidden="true">已出</span>
+            <span class="card-info">
+              <span class="card-head"><b class="card-role">刀马旦</b><em class="card-tag">重斩</em></span>
+              <span class="card-skill">一刀开天</span>
+              <span class="card-desc">伤 14<br>有珠光时再伤 10</span>
+            </span>
+          </button>
+        </div>
+
+        <button class="ultimate" id="btnUlt" type="button" disabled>
+          <span class="ult-emblem" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ult-text">
+            <strong class="ult-title">三色归冠</strong>
+            <small class="ult-sub" id="ultSub">集满九盏三色灯，请金凤清场</small>
+          </span>
+          <span class="ult-count" id="ultCount">0 / 9</span>
+        </button>
+      </section>
+    </section>
+
+    <!-- ============ 谢幕 ============ -->
+    <section class="screen result-screen" id="screenResult" hidden aria-labelledby="resultTitle">
+      <video class="ending-video" id="endingVideo" muted loop playsinline preload="auto" poster="assets/ending_poster.jpg" aria-hidden="true"></video>
+      <div class="result-shade" aria-hidden="true"></div>
+      <div class="result-content">
+        <p class="result-kicker" id="resultKicker">终幕</p>
+        <h2 id="resultTitle">三色归冠</h2>
+        <p class="result-sub" id="resultSub"></p>
+        <div class="result-seal" id="resultSeal" aria-label="本局签运">上上签</div>
+        <div class="result-stats" aria-label="本局战绩">
+          <div class="stat"><span class="stat-label" id="statLabel1">回合</span><strong class="stat-num" id="statVal1">5</strong></div>
+          <div class="stat"><span class="stat-label" id="statLabel2">余灯</span><strong class="stat-num" id="statVal2">86</strong></div>
+          <div class="stat"><span class="stat-label" id="statLabel3">三色灯</span><strong class="stat-num" id="statVal3">9 / 9</strong></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-again" id="btnAgain" type="button">再演一场</button>
+          <nav class="result-links" aria-label="谢幕操作">
+            <button class="text-link" id="btnHome" type="button">回到开场</button>
+            <i></i>
+            <a class="text-link" href="qr.html" target="_blank" rel="noopener">扫码分享</a>
+          </nav>
+        </div>
+      </div>
+      <footer class="result-foot">冠魂 · 三色归冠<span></span>AIGC 素材：可灵AI</footer>
+    </section>
+
+    <!-- ============ 伶人出手 · 技能特写 ============ -->
+    <div class="cutin" id="cutin" hidden role="dialog" aria-label="伶人出手特写">
+      <div class="cutin-tint" aria-hidden="true"></div>
+      <div class="cutin-content">
+        <div class="cutin-head"><span id="cutinRole">花旦</span><i></i><span id="cutinSkill">袖卷星河</span></div>
+        <div class="cutin-frame">
+          <video id="cutinVideo" muted playsinline preload="auto"></video>
+          <div class="cutin-vignette" aria-hidden="true"></div>
+        </div>
+        <div class="cutin-foot">
+          <span id="cutinEffect">伤 4 · 回灯火 10</span>
+          <small>轻点画面 · 步进</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 金凤终幕 ============ -->
+    <div class="finale" id="finale" hidden role="dialog" aria-label="终幕 · 三色归冠">
+      <video id="finaleVideo" muted playsinline preload="auto" poster="assets/finale_poster.jpg" aria-hidden="true"></video>
+      <div class="finale-shade" aria-hidden="true"></div>
+      <div class="finale-copy">
+        <p id="finaleKicker">终幕 · 九火归一</p>
+        <h2 id="finaleTitle">三色归冠</h2>
+        <p id="finaleLine">金凤觉醒 · 墨潮尽散</p>
+      </div>
+      <button class="finale-skip" id="btnFinaleSkip" type="button">轻点继续 ›</button>
+    </div>
+
+    <!-- ============ 戏折 · 规则 ============ -->
+    <div class="modal" id="rulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="modal-card">
+        <button class="modal-x" id="rulesClose" type="button" aria-label="关闭戏折">×</button>
+        <p class="modal-kicker">戏折 · 一阅即会</p>
+        <h2 id="rulesTitle">九火归冠</h2>
+        <p class="modal-lead">每回合有 <b>2 点韵</b>，三伶选其二出手。把粉、青、蓝三色灯各点亮 <b>3 盏</b>，按下「三色归冠」，请金凤清场。</p>
+        <ul class="rules-roles">
+          <li class="hua">
+            <i class="rule-dot"></i>
+            <div><b>花旦 · 袖卷星河</b><p>伤墨 4，回复灯火 10，并留一缕<b class="pink">珠光</b>给下一手刀马旦。</p></div>
+          </li>
+          <li class="sheng">
+            <i class="rule-dot"></i>
+            <div><b>小生 · 扇开山河</b><p>伤墨 5，得护盾 12（最多叠到 30）。若墨潮将出<b>「噬冠重击」</b>，出扇可把这招定住。</p></div>
+          </li>
+          <li class="dao">
+            <i class="rule-dot"></i>
+            <div><b>刀马旦 · 一刀开天</b><p>伤墨 14；若身负珠光，再伤 10，并消耗珠光。</p></div>
+          </li>
+        </ul>
+        <div class="rule-warn"><b>看招：</b>墨潮下一手写在右上角。护盾会先替你挡伤；蓄势之后的「噬冠重击」最伤灯火，记得让小生定住它！</div>
+        <button class="btn btn-primary btn-small" id="rulesCta" type="button">知道了</button>
+      </div>
+    </div>
+  </main>
+
+  <noscript><p style="position:fixed;inset:0;z-index:999;background:#0c0507;color:#ffe3a4;display:grid;place-items:center;padding:24px;text-align:center">请启用 JavaScript 后重新打开本页，好戏才能开锣。</p></noscript>
+  <script src="js/game.js" defer></script>
+</body>
+</html>
